@@ -13,6 +13,8 @@ define( 'HOMENEST_INC_DIR', get_template_directory() . '/inc/' );
 // 1. Theme Setup (Hỗ trợ menu, thumbnail, title-tag...)
 require_once HOMENEST_INC_DIR . 'theme-setup.php';
 
+require_once get_template_directory() . '/inc/cpt-fields.php';
+
 // 2. Enqueue Assets (Gọi CSS/JS)
 require_once HOMENEST_INC_DIR . 'enqueue.php';
 
@@ -1870,3 +1872,9 @@ function h2_sideload_image( $image_url, $post_id = 0 ) {
 
     return $id;
 }
+
+
+
+
+
+
