@@ -560,35 +560,3 @@ function cptf_find_field( $mt, $object, $name ) {
 	return null;
 }
 
-if ( ! function_exists( 'get_field' ) ) {
-	/**
-	 * get_field( 'banner' )                      // bài viết hiện tại
-	 * get_field( 'banner', $post_id )
-	 * get_field( 'feature_image', $term )        // WP_Term
-	 * get_field( 'feature_image', 'term_12' )
-	 *
-	 * Ảnh → mảng (id, url, alt, sizes...), gallery → mảng các ảnh,
-	 * repeater → mảng các hàng, ngày → d/m/Y.
-	 */
-	function get_field( $selector, $post_id = false, $format_value = true ) {
-		$ctx = cptf_resolve( $post_id );
-		if ( ! $ctx ) {
-			return null;
-		}
-		list( $mt, $id, $object ) = $ctx;
-		$f = cptf_find_field( $mt, $object, $selector );
-		if ( ! $f ) {
-			return get_metadata( $mt, $id, $selector, true ); // trường không khai báo → đọc meta thô
-		}
-		return cptf_get( $mt, $id, $f, '', $format_value );
-	}
-}
-
-if ( ! function_exists( 'the_field' ) ) {
-	function the_field( $selector, $post_id = false ) {
-		$v = get_field( $selector, $post_id );
-		if ( is_scalar( $v ) ) {
-			echo $v; // phpcs:ignore WordPress.Security.EscapeOutput
-		}
-	}
-}
