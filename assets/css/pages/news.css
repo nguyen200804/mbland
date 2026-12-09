@@ -585,6 +585,64 @@
     overflow: hidden;
   }
 
+  /* Danh sách bài viết: giống Tin nổi bật */
+  .mbland_tintucTemplate_postCard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mbland_tintucTemplate_postCard_content {
+    padding: 0;
+    align-items: normal;
+    align-self: center;
+    width: 100%;
+  }
+
+  .mbland_tintucTemplate_postCard_meta {
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .mbland_tintucTemplate_postCard_metaIcon {
+    margin-right: 0;
+  }
+
+  .mbland_tintucTemplate_postCard_date {
+    margin-left: 0.325em;
+  }
+
+  .mbland_tintucTemplate_postCard_metaDivider {
+    width: 2px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .mbland_tintucTemplate_postCard_title {
+    font-size: 20px;
+  }
+
+  .mbland_tintucTemplate_postCard_titleLink {
+    display: inline;
+    -webkit-line-clamp: unset;
+  }
+
+  .mbland_tintucTemplate_postCard_desc {
+    -webkit-line-clamp: 3;
+    line-height: 1.6em;
+    height: 4.8em;
+  }
+
+  .mbland_tintucTemplate_postCard_author {
+    font-size: 13px;
+  }
+
+  .mbland_tintucTemplate_postCard_author img {
+    width: 1.9em;
+    height: 1.9em;
+  }
+
   /* Tin tức mới: giống Tin nổi bật */
   .mbland_tintucTemplate_newCard {
     gap: 16px;
@@ -697,6 +755,21 @@
 
   .mbland_tintucTemplate_post_newPostTitle {
     font-size: 26px;
+  }
+
+  .mbland_tintucTemplate_postCard_title {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .mbland_tintucTemplate_postCard_meta {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .mbland_tintucTemplate_postCard_desc {
+    font-size: 13px;
+    margin-bottom: 18px;
   }
 
   .mbland_tintucTemplate_newCard_title {
