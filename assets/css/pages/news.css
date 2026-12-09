@@ -285,7 +285,7 @@
 .mbland_tintucTemplate_newCard_author {
   display: flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   gap: 0.35em;
   color: #656565;
   font-weight: 500;
@@ -438,7 +438,7 @@
 .mbland_tintucTemplate_postCard_author {
   display: flex;
   align-items: center;
-  font-size: 13px;
+  font-size: 12px;
   gap: 0.35em;
   color: #656565;
   font-weight: 500;
@@ -667,7 +667,7 @@
   }
 
   .mbland-ui-btn-detail {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .mbland_tintucTemplate_post_listPostCategoriesLink {
