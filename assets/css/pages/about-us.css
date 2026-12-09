@@ -1083,9 +1083,11 @@
 }
 
 .mbland_homepage_company_introBrandLogo {
-	width: 100%;
+	width: 100% !important;
 	max-width: 700px;
 	max-height: 60px;
+	object-fit: contain !important;
+	object-position: left;
 }
 
 .mbland_homepage_company_introDesc {
