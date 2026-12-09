@@ -420,6 +420,12 @@
     font-size: 11px;
     margin-top: 16px;
   }
+
+
+  .mbland_singleProject_details_meta .mbland_linhvuc_hero_featuredLocation {
+    font-size: 13px;
+    margin-top: 16px;
+  }
 }
 
 @media (max-width: 425px) {
@@ -451,6 +457,8 @@
   .mbland_linhvuc_hero_featuredDecor svg {
     width: 20px;
   }
+
+
 }
 
 
@@ -720,7 +728,7 @@
 }
 
 .mbland_singleProject_details_content * {
-  line-height: 1.9em;
+  line-height: 1.7em;
 }
 
 /* Cột gallery bên phải */
