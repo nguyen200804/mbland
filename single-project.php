@@ -354,6 +354,7 @@ get_header();
 						</div>
 					</div>
 
+					<?php if ( count( $project_images ) !== 1 ) : ?>
 					<!-- Swiper ảnh thumbnail thu nhỏ bên dưới (Thumbs Slider) -->
 					<div class="swiper mbland_singleProject_gallery_thumbs">
 						<div class="swiper-wrapper">
@@ -380,6 +381,7 @@ get_header();
 							<?php endif; ?>
 						</div>
 					</div>
+					<?php endif; ?>
 
 				</div>
 			</div>
@@ -392,21 +394,25 @@ get_header();
 document.addEventListener('DOMContentLoaded', function () {
 	if (typeof Swiper === 'undefined') return;
 
-	// 1. Khởi tạo slider thumbnail bên dưới
-	var galleryThumbs = new Swiper('.mbland_singleProject_gallery_thumbs', {
+	// 1. Khởi tạo slider thumbnail bên dưới (chỉ khi có nhiều hơn 1 ảnh)
+	var thumbsEl = document.querySelector('.mbland_singleProject_gallery_thumbs');
+	var galleryThumbs = thumbsEl ? new Swiper(thumbsEl, {
 		spaceBetween: 12,
 		slidesPerView: 3,
 		freeMode: true,
 		watchSlidesProgress: true,
-	});
+	}) : null;
 
 	// 2. Khởi tạo slider ảnh lớn bên trên liên kết với thumbnail
-	var galleryMain = new Swiper('.mbland_singleProject_gallery_main', {
+	var mainOptions = {
 		spaceBetween: 16,
-		thumbs: {
+	};
+	if (galleryThumbs) {
+		mainOptions.thumbs = {
 			swiper: galleryThumbs,
-		},
-	});
+		};
+	}
+	var galleryMain = new Swiper('.mbland_singleProject_gallery_main', mainOptions);
 });
 </script>
 
