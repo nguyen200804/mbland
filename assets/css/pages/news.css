@@ -565,10 +565,6 @@
     gap: 28px 12px;
   }
 
-  .mbland_tintucTemplate_newCard_desc {
-    display: none;
-  }
-
   .mbland_tintucTemplate_featuredCard {
     gap: 16px;
     flex-direction: column;
@@ -580,8 +576,80 @@
     overflow: hidden;
   }
 
+  /* Tin tức mới: giống Tin nổi bật */
   .mbland_tintucTemplate_newCard {
     gap: 16px;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .mbland_tintucTemplate_newCard:hover {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .mbland_tintucTemplate_newCard_thumb,
+  .mbland_tintucTemplate_newCard_content {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mbland_tintucTemplate_newCard_img {
+    aspect-ratio: 16/9;
+    object-fit: cover;
+  }
+
+  .mbland_tintucTemplate_newCard_content {
+    padding: 0;
+    align-items: normal;
+  }
+
+  .mbland_tintucTemplate_newCard_meta {
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .mbland_tintucTemplate_newCard_metaIcon {
+    margin-right: 0;
+  }
+
+  .mbland_tintucTemplate_newCard_date {
+    margin-left: 0.325em;
+  }
+
+  .mbland_tintucTemplate_newCard_metaDivider {
+    width: 2px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .mbland_tintucTemplate_newCard_title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .mbland_tintucTemplate_newCard_titleLink {
+    display: inline;
+    -webkit-line-clamp: unset;
+  }
+
+  .mbland_tintucTemplate_newCard_desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-height: 1.6em;
+    height: 4.8em;
+    margin-bottom: 20px;
+  }
+
+  .mbland_tintucTemplate_newCard_author {
+    font-size: 13px;
+  }
+
+  .mbland_tintucTemplate_newCard_author img {
+    width: 1.9em;
+    height: 1.9em;
   }
 
   .mbland_tintucTemplate_post_wrapper {
@@ -591,24 +659,6 @@
   .mbland_tintucTemplate_post_newPostTitle {
     font-size: 28px;
     padding-right: 16px;
-  }
-
-  .mbland_tintucTemplate_newCard_button {
-    font-size: 10px;
-  }
-
-  .mbland_tintucTemplate_newCard_content {
-    padding: 10px 20px 10px 0;
-  }
-
-  .mbland_tintucTemplate_newCard_title {
-    font-size: 15px;
-    margin-bottom: 8px;
-  }
-
-  .mbland_tintucTemplate_newCard_meta {
-    font-size: 12px;
-    margin-bottom: 10px;
   }
 
   .mbland_tintucTemplate_post_listPostCategories {
@@ -640,30 +690,19 @@
     font-size: 26px;
   }
 
-  .mbland_tintucTemplate_newCard {
-    gap: 12px;
-  }
-
-  .mbland_tintucTemplate_newCard_thumb {
-    width: 40%;
-  }
-
-  .mbland_tintucTemplate_newCard_content {
-    width: 60%;
+  .mbland_tintucTemplate_newCard_title {
+    font-size: 17px;
+    margin-bottom: 6px;
   }
 
   .mbland_tintucTemplate_newCard_meta {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 10px;
   }
 
-  .mbland_tintucTemplate_newCard_title {
-    font-size: 15px;
-    margin-bottom: 8px;
-  }
-
-  .mbland_tintucTemplate_newCard_author {
-    font-size: 12px;
+  .mbland_tintucTemplate_newCard_desc {
+    font-size: 13px;
+    margin-bottom: 18px;
   }
 
   .mbland-ui-btn-detail {
