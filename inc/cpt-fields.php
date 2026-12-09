@@ -142,6 +142,7 @@ function cptf_groups() {
 			'object' => 'du-an',
 			'rest'   => true,
 			'fields' => [
+				[ 'key' => 'field_68e4c7ae6c6b7', 'name' => 'feature_image', 'label' => 'Feature image', 'type' => 'image' ],
 				[ 'key' => 'field_68e5263c72ae5', 'name' => 'banner',        'label' => 'Banner',        'type' => 'image' ],
 				[ 'key' => 'field_68e4c736429cf', 'name' => 'sub_title',     'label' => 'Sub title',     'type' => 'text' ],
 				[ 'key' => 'field_68e4c74a429d0', 'name' => 'short_content', 'label' => 'Short content', 'type' => 'text' ],
