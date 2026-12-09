@@ -309,11 +309,20 @@
 .mbland_tintucTemplate_post_listPostCategories {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   margin-bottom: 24px;
 }
 
-.mbland_tintucTemplate_post_listPostCategoriesItem {}
+.mbland_tintucTemplate_post_listPostCategories::-webkit-scrollbar {
+  display: none;
+}
+
+.mbland_tintucTemplate_post_listPostCategoriesItem {
+  flex: 0 0 auto;
+}
 
 .mbland_tintucTemplate_post_listPostCategoriesLink {
   /* font-size: 16px; */
@@ -544,7 +553,7 @@
   .mbland_recruitment_news_grid,
   .mbland_singlePost_activities_grid {
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
   }
 
   .mbland_tintucTemplate_newCard {
@@ -631,8 +640,8 @@
   }
 
   .mbland_tintucTemplate_newCard_titleLink {
-    display: inline;
-    -webkit-line-clamp: unset;
+    /* display: inline; */
+    -webkit-line-clamp: 2;
   }
 
   .mbland_tintucTemplate_newCard_desc {
@@ -644,7 +653,7 @@
   }
 
   .mbland_tintucTemplate_newCard_author {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .mbland_tintucTemplate_newCard_author img {
