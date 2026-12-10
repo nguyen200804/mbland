@@ -642,7 +642,7 @@ get_template_part( 'template-parts/sections/procedure', null, array(
 									</div>
 								<?php endif; ?>
 								<div class="mbland_linhvuc_featuredProject_itemAction">
-									<a href="<?php the_permalink(); ?>" class="mbland_linhvuc_featuredProject_itemLink" aria-label="<?php echo esc_attr( ( function_exists( 'pll__' ) ? pll__( 'Xem chi tiết' ) : 'Xem chi tiết' ) . ': ' . get_the_title() ); ?>"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Xem chi tiết' ) : 'Xem chi tiết' ); ?></a>
+									<a href="<?php the_permalink(); ?>" class="mbland_linhvuc_featuredProject_itemLink" aria-label="<?php echo esc_attr( ( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'Xem chi tiết' ) . ': ' . get_the_title() ); ?>"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'Xem chi tiết' ); ?></a>
 								</div>
 							</div>
 						</article>

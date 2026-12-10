@@ -88,8 +88,8 @@ $scale    = function_exists( 'mbland_clean_plain_text' ) ? mbland_clean_plain_te
 				</div>
 			</div>
 		<?php endif; ?>
-		<a class="mbland_linhvuc_listProject_itemLink" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( ( function_exists( 'pll__' ) ? pll__( 'Xem chi tiết' ) : 'Xem chi tiết' ) . ': ' . get_the_title() ); ?>">
-			<?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Xem chi tiết' ) : 'Xem chi tiết' ); ?>
+		<a class="mbland_linhvuc_listProject_itemLink" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( ( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'Xem chi tiết' ) . ': ' . get_the_title() ); ?>">
+			<?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'Xem chi tiết' ); ?>
 		</a>
 	</div>
 </div>
