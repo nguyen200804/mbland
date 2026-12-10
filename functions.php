@@ -83,7 +83,6 @@ add_action('init', function() {
   pll_register_string('recruitPage_filter_location', 'Nơi làm việc', 'Tuyển dụng');
   pll_register_string('recruitPage_filter_location_placeholder', 'Nhập nơi làm việc...', 'Tuyển dụng');
   pll_register_string('recruitPage_filter_type', 'Hình thức làm việc', 'Tuyển dụng');
-  pll_register_string('recruitPage_filter_all', 'Tất cả', 'Tuyển dụng');
   pll_register_string('recruitPage_deadline', 'Hạn nộp hồ sơ', 'Tuyển dụng');
   pll_register_string('recruitPage_apply_now', 'Ứng tuyển ngay', 'Tuyển dụng');
   pll_register_string('recruitPage_salary', 'Mức lương', 'Tuyển dụng');
@@ -146,6 +145,7 @@ add_action('init', function() {
   pll_register_string('general_afterPagination', 'general_afterPagination', 'General');
   pll_register_string('general_FeaturedProjectTitle', 'general_FeaturedProjectTitle', 'General');
   pll_register_string('general_FeaturedProjectDesc', 'general_FeaturedProjectDesc', 'General', true);
+  pll_register_string('general_TextTatca', 'general_TextTatca', 'General');
 
   // Single Post
   pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');

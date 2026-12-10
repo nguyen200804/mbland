@@ -166,7 +166,7 @@ $jobs_empty_text   = function_exists( 'pll__' ) ? pll__( ! empty( $recruitment_j
 						<h4 class="mbland_recruitment_jobs_filterGroupTitle"><?php echo function_exists( 'pll__' ) ? pll__( 'Vị trí ứng tuyển' ) : 'Vị trí ứng tuyển'; ?></h4>
 						<input type="text" class="mbland_recruitment_jobs_filterInput" id="vitriInput" placeholder="<?php echo esc_attr( function_exists( 'pll__' ) ? pll__( 'Nhập vị trí ứng tuyển...' ) : 'Nhập vị trí ứng tuyển...' ); ?>">
 						<div class="mbland_recruitment_jobs_filterOptions">
-							<label><input type="radio" form="careerForm" name="vi-tri-ung-tuyen" value="all" <?php checked( $vitri, 'all' ); ?>> <?php echo function_exists( 'pll__' ) ? pll__( 'Tất cả' ) : 'Tất cả'; ?></label>
+							<label><input type="radio" form="careerForm" name="vi-tri-ung-tuyen" value="all" <?php checked( $vitri, 'all' ); ?>> <?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_TextTatca' ) : 'Tất cả' ); ?></label>
 							<?php
 							$terms = get_terms( array( 'taxonomy' => 'vi-tri-ung-tuyen', 'hide_empty' => false ) );
 							if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) :
@@ -185,7 +185,7 @@ $jobs_empty_text   = function_exists( 'pll__' ) ? pll__( ! empty( $recruitment_j
 						<h4 class="mbland_recruitment_jobs_filterGroupTitle"><?php echo function_exists( 'pll__' ) ? pll__( 'Nơi làm việc' ) : 'Nơi làm việc'; ?></h4>
 						<input type="text" class="mbland_recruitment_jobs_filterInput" id="noilamviecInput" placeholder="<?php echo esc_attr( function_exists( 'pll__' ) ? pll__( 'Nhập nơi làm việc...' ) : 'Nhập nơi làm việc...' ); ?>">
 						<div class="mbland_recruitment_jobs_filterOptions">
-							<label><input type="radio" form="careerForm" name="noi-lam-viec" value="all" <?php checked( $noilam, 'all' ); ?>> <?php echo function_exists( 'pll__' ) ? pll__( 'Tất cả' ) : 'Tất cả'; ?></label>
+							<label><input type="radio" form="careerForm" name="noi-lam-viec" value="all" <?php checked( $noilam, 'all' ); ?>> <?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_TextTatca' ) : 'Tất cả' ); ?></label>
 							<?php
 							$terms = get_terms( array( 'taxonomy' => 'noi-lam-viec', 'hide_empty' => false ) );
 							if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) :
@@ -203,7 +203,7 @@ $jobs_empty_text   = function_exists( 'pll__' ) ? pll__( ! empty( $recruitment_j
 					<div class="mbland_recruitment_jobs_filterGroup">
 						<h4 class="mbland_recruitment_jobs_filterGroupTitle"><?php echo function_exists( 'pll__' ) ? pll__( 'Hình thức làm việc' ) : 'Hình thức làm việc'; ?></h4>
 						<div class="mbland_recruitment_jobs_filterOptions">
-							<label><input type="radio" form="careerForm" name="hinh-thuc-lam-viec" value="all" <?php checked( $hinhthuc, 'all' ); ?>> <?php echo function_exists( 'pll__' ) ? pll__( 'Tất cả' ) : 'Tất cả'; ?></label>
+							<label><input type="radio" form="careerForm" name="hinh-thuc-lam-viec" value="all" <?php checked( $hinhthuc, 'all' ); ?>> <?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_TextTatca' ) : 'Tất cả' ); ?></label>
 							<?php
 							$terms = get_terms( array( 'taxonomy' => 'hinh-thuc-lam-viec', 'hide_empty' => false ) );
 							if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) :

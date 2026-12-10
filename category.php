@@ -141,7 +141,7 @@ if ( is_category() ) {
                 <ul class="mbland_tintucTemplate_post_listPostCategories">
                     <li class="mbland_tintucTemplate_post_listPostCategoriesItem">
                         <a href="<?php echo esc_url( home_url('/tin-tuc/') ); ?>" class="mbland_tintucTemplate_post_listPostCategoriesLink <?php echo ( $category_id === 0 ) ? 'active' : ''; ?>">
-                            <?php echo function_exists('pll__') ? pll__('Tất cả') : 'Tất cả'; ?>
+                            <?php echo esc_html( function_exists('pll__') ? pll__('general_TextTatca') : 'Tất cả' ); ?>
                         </a>
                     </li>
                     <?php
