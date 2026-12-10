@@ -226,7 +226,7 @@ get_header();
 						</svg>
 					</span>
 					<div class="mbland_linhvuc_hero_featuredLocationText">
-						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Vị trí DỰ ÁN' ) : 'Vị trí DỰ ÁN' ); ?></p>
+						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_viTriDuAn' ) : 'Vị trí DỰ ÁN' ); ?></p>
 						<p class="mbland_linhvuc_hero_featuredLocationValue"><?php echo esc_html( $location ); ?></p>
 					</div>
 				</div>
@@ -247,7 +247,7 @@ get_header();
 </svg>
 					</span>
 					<div class="mbland_linhvuc_hero_featuredLocationText">
-						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Quy mô bất động sản' ) : 'Quy mô bất động sản' ); ?></p>
+						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_quyMoBatDongSan' ) : 'Quy mô bất động sản' ); ?></p>
 						<p class="mbland_linhvuc_hero_featuredLocationValue"><?php echo esc_html( $scale ); ?></p>
 					</div>
 				</div>

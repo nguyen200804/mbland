@@ -139,6 +139,10 @@ add_action('init', function() {
   // Section Procedure
   pll_register_string('sectionProcedure_tieudequytrinh', 'sectionProcedure_tieudequytrinh', 'Section Procedure');
   pll_register_string('sectionProcedure_motaquytrinh', 'sectionProcedure_motaquytrinh', 'Section Procedure', true);
+
+  // General
+  pll_register_string('general_viTriDuAn', 'general_viTriDuAn', 'General');
+  pll_register_string('general_quyMoBatDongSan', 'general_quyMoBatDongSan', 'General');
 });
 
 
