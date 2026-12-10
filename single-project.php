@@ -448,7 +448,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-<?php get_template_part( 'template-parts/sections/procedure' ); ?>
+<?php
+$quy_trinh_raw = function_exists( 'get_field' ) ? get_field( 'quy_trinh_trien_khai_du_an', $post_id ) : array();
+$proc_items    = array();
+if ( ! empty( $quy_trinh_raw ) && is_array( $quy_trinh_raw ) ) {
+	foreach ( $quy_trinh_raw as $qt_row ) {
+		$qt_tag   = isset( $qt_row['the'] ) ? mbland_clean_plain_text( $qt_row['the'] ) : '';
+		$qt_title = isset( $qt_row['tieu_de'] ) ? mbland_clean_plain_text( $qt_row['tieu_de'] ) : '';
+		$qt_desc  = isset( $qt_row['mo_ta'] ) ? mbland_clean_plain_text( $qt_row['mo_ta'] ) : '';
+		$qt_imgs  = ( ! empty( $qt_row['hinh_anh_tung_quy_trinh'] ) && is_array( $qt_row['hinh_anh_tung_quy_trinh'] ) ) ? $qt_row['hinh_anh_tung_quy_trinh'] : array();
+		if ( $qt_tag === '' && $qt_title === '' && $qt_desc === '' && empty( $qt_imgs ) ) {
+			continue;
+		}
+		$proc_items[] = array(
+			'tag'    => $qt_tag,
+			'title'  => $qt_title,
+			'desc'   => $qt_desc,
+			'images' => $qt_imgs,
+		);
+	}
+}
+get_template_part( 'template-parts/sections/procedure', null, array(
+	'items' => $proc_items,
+) );
+?>
 
 
 
