@@ -449,8 +449,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 <?php
-$quy_trinh_raw = function_exists( 'get_field' ) ? get_field( 'quy_trinh_trien_khai_du_an', $post_id ) : array();
-$proc_items    = array();
+$quy_trinh_raw     = function_exists( 'get_field' ) ? get_field( 'quy_trinh_trien_khai_du_an', $post_id ) : array();
+$proc_items        = array();
+$default_proc_imgs = array(
+	'/wp-content/uploads/2026/11/Bat-dong-san.jpg',
+	'/wp-content/uploads/2026/11/Bat-dong-san.jpg',
+	'/wp-content/uploads/2026/11/Bat-dong-san.jpg',
+);
 if ( ! empty( $quy_trinh_raw ) && is_array( $quy_trinh_raw ) ) {
 	foreach ( $quy_trinh_raw as $qt_row ) {
 		$qt_tag   = isset( $qt_row['the'] ) ? mbland_clean_plain_text( $qt_row['the'] ) : '';
@@ -459,6 +464,9 @@ if ( ! empty( $quy_trinh_raw ) && is_array( $quy_trinh_raw ) ) {
 		$qt_imgs  = ( ! empty( $qt_row['hinh_anh_tung_quy_trinh'] ) && is_array( $qt_row['hinh_anh_tung_quy_trinh'] ) ) ? $qt_row['hinh_anh_tung_quy_trinh'] : array();
 		if ( $qt_tag === '' && $qt_title === '' && $qt_desc === '' && empty( $qt_imgs ) ) {
 			continue;
+		}
+		if ( empty( $qt_imgs ) ) {
+			$qt_imgs = $default_proc_imgs;
 		}
 		$proc_items[] = array(
 			'tag'    => $qt_tag,
