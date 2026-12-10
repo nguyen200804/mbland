@@ -36,6 +36,7 @@
 
 .mbland_about_intro_title {
 	text-transform: uppercase;
+	margin-bottom: 14px;
 }
 
 .mbland_about_intro_content {
@@ -47,6 +48,14 @@
 	text-align: center;
 	color: #656565;
 	padding-bottom: 10px;
+}
+
+.mbland_about_intro_contentWrapper * {
+	line-height: 1.9em;
+}
+
+.mbland_about_intro_contentWrapper p {
+	margin-bottom: 1em;
 }
 
 
