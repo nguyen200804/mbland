@@ -12,16 +12,18 @@
  */
 $proc_args  = isset( $args ) && is_array( $args ) ? $args : array();
 $proc_items = ( ! empty( $proc_args['items'] ) && is_array( $proc_args['items'] ) ) ? $proc_args['items'] : array();
-$proc_title = ! empty( $proc_args['title'] ) ? $proc_args['title'] : null;
-$proc_desc  = ! empty( $proc_args['desc'] ) ? $proc_args['desc'] : null;
+$proc_title = ! empty( $proc_args['title'] ) ? $proc_args['title'] : ( function_exists( 'get_field' ) ? get_field( 'tieu_de_quy_trinh_trien_khai_du_an' ) : '' );
+$proc_desc  = ! empty( $proc_args['desc'] ) ? $proc_args['desc'] : ( function_exists( 'get_field' ) ? get_field( 'mo_ta_quy_trinh_trien_khai_du_an' ) : '' );
+$proc_title = ! empty( $proc_title ) ? $proc_title : ( function_exists( 'pll__' ) ? pll__( 'sectionProcedure_tieudequytrinh' ) : 'Quy trình phát triển khai dự án' );
+$proc_desc  = ! empty( $proc_desc ) ? $proc_desc : ( function_exists( 'pll__' ) ? pll__( 'sectionProcedure_motaquytrinh' ) : 'Mỗi dự án được triển khai theo quy trình bài bản, từ nghiên cứu tiềm năng, hoạch định chiến lược đến phát triển và vận hành, nhằm tối ưu hiệu quả đầu tư và kiến tạo giá trị bền vững.' );
 ?>
 <!-- ===== START SECTION PROCEDURE ===== -->
 <section class="mbland_linhvuc_procedure">
 	<div class="container">
 		<div class="mbland_linhvuc_procedure_wrapper">
 			<header class="mbland_linhvuc_procedure_heading">
-				<h2 class="mbland_linhvuc_procedure_title"><?php echo null !== $proc_title ? esc_html( $proc_title ) : 'Quy trình phát triển khai dự án'; ?></h2>
-				<p class="mbland_linhvuc_procedure_desc"><?php echo null !== $proc_desc ? esc_html( $proc_desc ) : 'Mỗi dự án được triển khai theo quy trình bài bản, từ nghiên cứu tiềm năng, hoạch định chiến lược đến phát triển và vận hành, nhằm tối ưu hiệu quả đầu tư và kiến tạo giá trị bền vững.'; ?></p>
+				<h2 class="mbland_linhvuc_procedure_title"><?php echo esc_html( $proc_title ); ?></h2>
+				<p class="mbland_linhvuc_procedure_desc"><?php echo esc_html( $proc_desc ); ?></p>
 			</header>
 			<div class="mbland_linhvuc_procedure_list">
 				<?php if ( ! empty( $proc_items ) ) : ?>

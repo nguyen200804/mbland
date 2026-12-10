@@ -135,6 +135,10 @@ add_action('init', function() {
 
   // Homepage
   pll_register_string('homepage__linhvuchoatdong__nothing', 'Chưa có lĩnh vực hoạt động nào.', 'Homepage');
+
+  // Section Procedure
+  pll_register_string('sectionProcedure_tieudequytrinh', 'sectionProcedure_tieudequytrinh', 'Section Procedure');
+  pll_register_string('sectionProcedure_motaquytrinh', 'sectionProcedure_motaquytrinh', 'Section Procedure', true);
 });
 
 
