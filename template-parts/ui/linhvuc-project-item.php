@@ -69,7 +69,7 @@ $scale    = function_exists( 'mbland_clean_plain_text' ) ? mbland_clean_plain_te
 					</svg>
 				</span>
 				<div class="mbland_linhvuc_listProject_itemLocationText">
-					<p class="mbland_linhvuc_listProject_itemLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Vị trí DỰ ÁN' ) : 'Vị trí DỰ ÁN' ); ?></p>
+					<p class="mbland_linhvuc_listProject_itemLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_viTriDuAn' ) : 'Vị trí DỰ ÁN' ); ?></p>
 					<p class="mbland_linhvuc_listProject_itemLocationValue"><?php echo esc_html( $location ); ?></p>
 				</div>
 			</div>
@@ -83,7 +83,7 @@ $scale    = function_exists( 'mbland_clean_plain_text' ) ? mbland_clean_plain_te
 					</svg>
 				</span>
 				<div class="mbland_linhvuc_listProject_itemScaleText">
-					<p class="mbland_linhvuc_listProject_itemScaleLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Quy mô bất động sản' ) : 'Quy mô bất động sản' ); ?></p>
+					<p class="mbland_linhvuc_listProject_itemScaleLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_quyMoBatDongSan' ) : 'Quy mô bất động sản' ); ?></p>
 					<p class="mbland_linhvuc_listProject_itemScaleValue"><?php echo esc_html( $scale ); ?></p>
 				</div>
 			</div>

@@ -355,7 +355,7 @@ if ( $hero_project_id ) {
 						</svg>
 					</span>
 					<div class="mbland_linhvuc_hero_featuredLocationText">
-						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Vị trí DỰ ÁN' ) : 'Vị trí DỰ ÁN' ); ?></p>
+						<p class="mbland_linhvuc_hero_featuredLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_viTriDuAn' ) : 'Vị trí DỰ ÁN' ); ?></p>
 						<p class="mbland_linhvuc_hero_featuredLocationValue"><?php echo esc_html( $hero_location ); ?></p>
 					</div>
 
