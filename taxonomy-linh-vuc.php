@@ -636,7 +636,7 @@ get_template_part( 'template-parts/sections/procedure', null, array(
 											</svg>
 										</span>
 										<div class="mbland_linhvuc_featuredProject_itemLocationText">
-											<p class="mbland_linhvuc_featuredProject_itemLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Vị trí địa chỉ' ) : 'Vị trí địa chỉ' ); ?></p>
+											<p class="mbland_linhvuc_featuredProject_itemLocationLabel"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_viTriDuAn' ) : 'Vị trí địa chỉ' ); ?></p>
 											<p class="mbland_linhvuc_featuredProject_itemLocationValue"><?php echo esc_html( $location ); ?></p>
 										</div>
 									</div>
