@@ -449,7 +449,7 @@ if ( $hero_project_id ) {
 								<?php endif; ?>
 							<?php else : ?>
 								<div class="mbland_linhvuc_projects_empty" style="text-align: center; padding: 40px 0; color: #888;">
-									<p><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Chưa có dự án nào trong lĩnh vực này.' ) : 'Chưa có dự án nào trong lĩnh vực này.' ); ?></p>
+									<p><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_project_nothing' ) : 'Chưa có dự án nào trong lĩnh vực này.' ); ?></p>
 								</div>
 							<?php endif; ?>
 						</div>

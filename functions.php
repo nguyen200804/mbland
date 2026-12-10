@@ -144,6 +144,7 @@ add_action('init', function() {
   pll_register_string('general_viTriDuAn', 'general_viTriDuAn', 'General');
   pll_register_string('general_quyMoBatDongSan', 'general_quyMoBatDongSan', 'General');
   pll_register_string('general_xemChiTiet', 'general_xemChiTiet', 'General');
+  pll_register_string('general_project_nothing', 'general_project_nothing', 'General');
 });
 
 
