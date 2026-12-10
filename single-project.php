@@ -497,8 +497,8 @@ get_template_part( 'template-parts/sections/procedure', null, array(
 	<div class="container">
 		<div class="mbland_singleProject_featuredProject_wrapper">
 			<header class="mbland_singleProject_featuredProject_header">
-				<h2 class="mbland_singleProject_featuredProject_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Các dự án nổi bật' ) : 'Các dự án nổi bật' ); ?></h2>
-				<p class="mbland_singleProject_featuredProject_desc"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'MBLand Asset Management là tập đoàn đa ngành với những dự án nổi bật trong suốt quá trình phát triển' ) : 'MBLand Asset Management là tập đoàn đa ngành với những dự án nổi bật trong suốt quá trình phát triển' ); ?></p>
+				<h2 class="mbland_singleProject_featuredProject_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_FeaturedProjectTitle' ) : 'Các dự án nổi bật' ); ?></h2>
+				<p class="mbland_singleProject_featuredProject_desc"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_FeaturedProjectDesc' ) : 'MBLand Asset Management là tập đoàn đa ngành với những dự án nổi bật trong suốt quá trình phát triển' ); ?></p>
 			</header>
 			<div class="mbland_singleProject_featuredProject_list">
 				<?php

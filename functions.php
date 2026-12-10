@@ -144,6 +144,8 @@ add_action('init', function() {
   pll_register_string('general_project_nothing', 'general_project_nothing', 'General');
   pll_register_string('general_beforePagination', 'general_beforePagination', 'General');
   pll_register_string('general_afterPagination', 'general_afterPagination', 'General');
+  pll_register_string('general_FeaturedProjectTitle', 'general_FeaturedProjectTitle', 'General');
+  pll_register_string('general_FeaturedProjectDesc', 'general_FeaturedProjectDesc', 'General', true);
 
   // Single Post
   pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');
