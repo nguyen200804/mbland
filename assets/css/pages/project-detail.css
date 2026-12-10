@@ -775,7 +775,7 @@
 
 .mbland_singleProject_gallery_mainImage {
   width: 100%;
-  /* aspect-ratio: 1.33333; */
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 0;
   display: block;
@@ -800,7 +800,7 @@
 
 .mbland_singleProject_gallery_thumbImage {
   width: 100%;
-  /* aspect-ratio: 1.1; */
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 0;
   display: block;
