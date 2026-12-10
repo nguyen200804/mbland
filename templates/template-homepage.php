@@ -363,7 +363,7 @@ if ( ! empty( $home_branches['terms'] ) && is_array( $home_branches['terms'] ) )
 				$branch_index++;
 			endforeach;
 		else :
-			echo '<p class="container">Chưa có lĩnh vực hoạt động nào.</p>';
+			echo '<p class="container">' . esc_html( function_exists( 'pll__' ) ? pll__( 'Chưa có lĩnh vực hoạt động nào.' ) : 'Chưa có lĩnh vực hoạt động nào.' ) . '</p>';
 		endif;
 		?>
 	</div>
