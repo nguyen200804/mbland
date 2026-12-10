@@ -117,6 +117,8 @@ add_action('init', function() {
   pll_register_string('du an khac', 'Dự án khác', 'Chi tiet du an');
   pll_register_string('tim_hieu_them_du_an', 'Tìm hiểu thêm về dự án', 'Chi tiet du an');
   pll_register_string('mo ta du an khac', 'Tasmania & Partner là tập đoàn đa ngành với những dự án nổi bật trong suốt quá trình phát triển', 'Chi tiet du an');
+  pll_register_string('singleProject_tongquanduan_subText', 'singleProject_tongquanduan_subText', 'Chi tiet du an');
+  pll_register_string('singleProject_diemnoibat_Title', 'singleProject_diemnoibat_Title', 'Chi tiet du an');
 
   // Contact Form (Dịch chuỗi trong /wp-admin/admin.php?page=mlang_strings - Group: Contact Form)
   pll_register_string('contact_form_title', 'Liên hệ gửi yêu cầu tư vấn', 'Contact Form');

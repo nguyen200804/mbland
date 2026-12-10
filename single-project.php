@@ -273,7 +273,7 @@ get_header();
 			<!-- Cột 1: Thông tin tổng quan dự án -->
 			<div class="mbland_singleProject_details_colInfo">
 				<header class="mbland_singleProject_details_header">
-					<h2 class="mbland_singleProject_details_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Tổng quan dự án' ) : 'Tổng quan dự án' ); ?></h2>
+					<h2 class="mbland_singleProject_details_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'singleProject_tongquanduan_subText' ) : 'Tổng quan dự án' ); ?></h2>
 					<p class="mbland_singleProject_details_subtitle"><?php echo esc_html( get_the_title( $post_id ) ); ?></p>
 				</header>
 				<div class="mbland_singleProject_details_content">
@@ -298,7 +298,7 @@ get_header();
 				if ( ! empty( $diem_noi_bat_items ) ) :
 				?>
 				<div class="mbland_singleProject_details_highlights">
-					<p class="mbland_singleProject_details_highlightsTitle"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Điểm nổi bật:' ) : 'Điểm nổi bật:' ); ?></p>
+					<p class="mbland_singleProject_details_highlightsTitle"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'singleProject_diemnoibat_Title' ) : 'Điểm nổi bật:' ); ?></p>
 					<ul class="mbland_singleProject_details_highlightsList">
 						<?php foreach ( $diem_noi_bat_items as $highlight_text ) : ?>
 							<li class="mbland_singleProject_details_highlightsItem"><?php echo esc_html( $highlight_text ); ?></li>
