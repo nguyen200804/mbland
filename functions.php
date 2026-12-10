@@ -132,7 +132,7 @@ add_action('init', function() {
   pll_register_string('contact_form_submit_btn', 'Gửi yêu cầu', 'Contact Form');
 
   // Homepage
-  pll_register_string('homepage_no_branches', 'Chưa có lĩnh vực hoạt động nào.', 'Homepage');
+  pll_register_string('homepage__linhvuchoatdong__nothing', 'Chưa có lĩnh vực hoạt động nào.', 'Homepage');
 });
 
 
