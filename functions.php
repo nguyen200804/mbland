@@ -99,9 +99,6 @@ add_action('init', function() {
   pll_register_string('job_no_other_posts', 'Hiện chưa có tin tuyển dụng khác.', 'Tuyển dụng');
   pll_register_string('job_link', 'tuyen dung', 'Tuyển dụng');
 
-  // Pagination (Dịch chuỗi trong /wp-admin/admin.php?page=mlang_strings - Group: Pagination)
-  pll_register_string('pagination_prev', 'Trước', 'Pagination');
-  pll_register_string('pagination_next', 'Sau', 'Pagination');
 	//News 
   pll_register_string('noi bat', 'TIN NỔI BẬT', 'News');
   pll_register_string('xem chi tiet', 'XEM CHI TIẾT', 'News');
@@ -145,6 +142,8 @@ add_action('init', function() {
   pll_register_string('general_quyMoBatDongSan', 'general_quyMoBatDongSan', 'General');
   pll_register_string('general_xemChiTiet', 'general_xemChiTiet', 'General');
   pll_register_string('general_project_nothing', 'general_project_nothing', 'General');
+  pll_register_string('general_beforePagination', 'general_beforePagination', 'General');
+  pll_register_string('general_afterPagination', 'general_afterPagination', 'General');
 
   // Single Post
   pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');
@@ -504,7 +503,7 @@ if ($total_pages > 1) {
 
   // Nút "Trước" (luôn hiện)
   $prev_disabled = ($paged <= 1) ? ' is-disabled' : '';
-  echo '<a href="#" class="page-link page-prev' . $prev_disabled . '" aria-label="Trang trước" data-page="' . max(1, $paged - 1) . '">Trước</a>';
+  echo '<a href="#" class="page-link page-prev' . $prev_disabled . '" aria-label="Trang trước" data-page="' . max(1, $paged - 1) . '">' . esc_html( function_exists( 'pll__' ) ? pll__( 'general_beforePagination' ) : 'Trước' ) . '</a>';
 
   // Số trang
   for ($i = 1; $i <= $total_pages; $i++) {
@@ -514,7 +513,7 @@ if ($total_pages > 1) {
 
   // Nút "Sau" (luôn hiện)
   $next_disabled = ($paged >= $total_pages) ? ' is-disabled' : '';
-  echo '<a href="#" class="page-link page-next' . $next_disabled . '" aria-label="Trang sau" data-page="' . min($total_pages, $paged + 1) . '">Sau</a>';
+  echo '<a href="#" class="page-link page-next' . $next_disabled . '" aria-label="Trang sau" data-page="' . min($total_pages, $paged + 1) . '">' . esc_html( function_exists( 'pll__' ) ? pll__( 'general_afterPagination' ) : 'Sau' ) . '</a>';
 
   echo '</div>';
 }

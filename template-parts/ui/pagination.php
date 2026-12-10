@@ -32,8 +32,8 @@ if ( $total <= 1 ) {
 $paged = ! empty( $args['current'] ) ? intval( $args['current'] ) : ( ( get_query_var( 'paged' ) ) ? intval( get_query_var( 'paged' ) ) : ( ( get_query_var( 'page' ) ) ? intval( get_query_var( 'page' ) ) : 1 ) );
 $current = max( 1, $paged );
 
-$prev_text = ! empty( $args['prev_text'] ) ? $args['prev_text'] : ( function_exists( 'pll__' ) ? pll__( 'Trước' ) : 'Trước' );
-$next_text = ! empty( $args['next_text'] ) ? $args['next_text'] : ( function_exists( 'pll__' ) ? pll__( 'Sau' ) : 'Sau' );
+$prev_text = ! empty( $args['prev_text'] ) ? $args['prev_text'] : ( function_exists( 'pll__' ) ? pll__( 'general_beforePagination' ) : 'Trước' );
+$next_text = ! empty( $args['next_text'] ) ? $args['next_text'] : ( function_exists( 'pll__' ) ? pll__( 'general_afterPagination' ) : 'Sau' );
 
 $big    = 999999999;
 $base   = ! empty( $args['base'] ) ? $args['base'] : str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) );
