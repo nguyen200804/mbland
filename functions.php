@@ -143,6 +143,7 @@ add_action('init', function() {
   // General
   pll_register_string('general_viTriDuAn', 'general_viTriDuAn', 'General');
   pll_register_string('general_quyMoBatDongSan', 'general_quyMoBatDongSan', 'General');
+  pll_register_string('general_xemChiTiet', 'general_xemChiTiet', 'General');
 });
 
 
