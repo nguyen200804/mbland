@@ -32,11 +32,11 @@ $lv_get      = function ( $name ) use ( $lv_term_key ) {
 	return function_exists( 'get_field' ) ? get_field( $name, $lv_term_key ) : '';
 };
 
-$lv_list_title = $lv_get( 'lv_list_title' ) ?: 'Kiến tạo không gian - Nâng tầm bất động sản';
-$lv_list_desc  = $lv_get( 'lv_list_desc' ) ?: 'Phát triển đa dạng phân khúc bất động sản, từ đô thị, nhà ở đến thương mại, văn phòng và nghỉ dưỡng, MBLand Asset Management hướng đến kiến tạo những không gian chất lượng, đáp ứng nhu cầu thị trường và mang lại giá trị đầu tư dài hạn.';
+$lv_list_title = $lv_get( 'lv_list_title' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_listProjectTitle' ) : 'Kiến tạo không gian - Nâng tầm bất động sản' );
+$lv_list_desc  = $lv_get( 'lv_list_desc' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_listProjectDesc' ) : 'Phát triển đa dạng phân khúc bất động sản, từ đô thị, nhà ở đến thương mại, văn phòng và nghỉ dưỡng, MBLand Asset Management hướng đến kiến tạo những không gian chất lượng, đáp ứng nhu cầu thị trường và mang lại giá trị đầu tư dài hạn.' );
 
-$lv_strengths_title = $lv_get( 'lv_strengths_title' ) ?: 'Khẳng định năng lực, kiến tạo dấu ấn';
-$lv_strengths_desc  = $lv_get( 'lv_strengths_desc' ) ?: 'Tầm nhìn chiến lược và định hướng đầu tư dài hạn, MBLand Asset Management không ngừng mở rộng danh mục dự án, phát huy thế mạnh trong phát triển bất động sản, hướng đến kiến tạo những công trình chất lượng và giá trị bền vững cho thị trường.';
+$lv_strengths_title = $lv_get( 'lv_strengths_title' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_coreStrengthTitle' ) : 'Khẳng định năng lực, kiến tạo dấu ấn' );
+$lv_strengths_desc  = $lv_get( 'lv_strengths_desc' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_coreStrengthDesc' ) : 'Tầm nhìn chiến lược và định hướng đầu tư dài hạn, MBLand Asset Management không ngừng mở rộng danh mục dự án, phát huy thế mạnh trong phát triển bất động sản, hướng đến kiến tạo những công trình chất lượng và giá trị bền vững cho thị trường.' );
 $lv_strengths_raw   = $lv_get( 'lv_strengths_items' );
 $lv_strengths_items = array();
 if ( ! empty( $lv_strengths_raw ) && is_array( $lv_strengths_raw ) ) {

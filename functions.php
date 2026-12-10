@@ -149,6 +149,12 @@ add_action('init', function() {
 
   // Single Post
   pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');
+
+  // Lĩnh vực
+  pll_register_string('linhvuc_listProjectTitle', 'linhvuc_listProjectTitle', 'Lĩnh vực');
+  pll_register_string('linhvuc_listProjectDesc', 'linhvuc_listProjectDesc', 'Lĩnh vực', true);
+  pll_register_string('linhvuc_coreStrengthTitle', 'linhvuc_coreStrengthTitle', 'Lĩnh vực');
+  pll_register_string('linhvuc_coreStrengthDesc', 'linhvuc_coreStrengthDesc', 'Lĩnh vực', true);
 });
 
 
