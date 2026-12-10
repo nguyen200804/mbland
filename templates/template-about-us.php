@@ -471,21 +471,25 @@ $team_members = ! empty( $about_team['members'] ) && is_array( $about_team['memb
 							foreach ( $team_members as $member ) :
 								$m_name      = ! empty( $member['name'] ) ? $member['name'] : '';
 								$m_pos       = ! empty( $member['position'] ) ? $member['position'] : '';
-								$m_img       = ! empty( $member['image']['url'] ) ? $member['image']['url'] : '/wp-content/uploads/2026/11/Vu-Thanh-Hue.jpg';
+								$m_img       = ! empty( $member['image']['url'] ) ? $member['image']['url'] : '';
 								$m_img_w     = ! empty( $member['image']['width'] ) ? $member['image']['width'] : 450;
 								$m_img_h     = ! empty( $member['image']['height'] ) ? $member['image']['height'] : 600;
 								$m_timelines = ! empty( $member['timeline'] ) && is_array( $member['timeline'] ) ? $member['timeline'] : array();
 								?>
 								<article class="swiper-slide mbland_aboutUs_teamSection_member">
 									<div class="mbland_aboutUs_teamSection_memberCard">
-										<img loading="lazy" decoding="async" fetchpriority="low"
-											 class="mbland_aboutUs_teamSection_memberImage"
-											 src="<?php echo esc_url( $m_img ); ?>"
-											 alt="<?php echo esc_attr( $m_name ); ?>"
-											 title="<?php echo esc_attr( $m_name ); ?>"
-											 width="<?php echo esc_attr( $m_img_w ); ?>"
-											 height="<?php echo esc_attr( $m_img_h ); ?>"
-										/>
+										<?php if ( ! empty( $m_img ) ) : ?>
+											<img loading="lazy" decoding="async" fetchpriority="low"
+												 class="mbland_aboutUs_teamSection_memberImage"
+												 src="<?php echo esc_url( $m_img ); ?>"
+												 alt="<?php echo esc_attr( $m_name ); ?>"
+												 title="<?php echo esc_attr( $m_name ); ?>"
+												 width="<?php echo esc_attr( $m_img_w ); ?>"
+												 height="<?php echo esc_attr( $m_img_h ); ?>"
+											/>
+										<?php else : ?>
+											<div class="mbland_aboutUs_teamSection_memberImage mbland_aboutUs_teamSection_memberImage--empty" aria-hidden="true"></div>
+										<?php endif; ?>
 										<div class="mbland_aboutUs_teamSection_memberInfo">
 											<h3 class="mbland_aboutUs_teamSection_memberName"><?php echo esc_html( $m_name ); ?></h3>
 											<p class="mbland_aboutUs_teamSection_memberPosition"><?php echo esc_html( $m_pos ); ?></p>
