@@ -583,11 +583,11 @@ function load_news() {
             <h3 class="small-h3"><?php the_title(); ?></h3>
           </a>
           <p class="desc-text"><?php echo wp_kses_post($desc ?: get_the_excerpt()); ?></p>
-          <a class="hn-tasmania-tintuc-cta" href="<?php the_permalink(); ?>" title="Xem chi tiết" aria-label="<?php echo esc_attr( pll__('XEM CHI TIẾT') . ': ' . get_the_title() ); ?>">
+          <a class="hn-tasmania-tintuc-cta" href="<?php the_permalink(); ?>" title="Xem chi tiết" aria-label="<?php echo esc_attr( ( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'XEM CHI TIẾT' ) . ': ' . get_the_title() ); ?>">
             <div class="hn-tasmania-tintuc-cta-icon">
               <img src="/wp-content/uploads/2025/10/arrow-right-red.svg" alt="Xem chi tiết" title="Xem chi tiết" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2025/10/arrow-right-red.svg', 15, 15 ) ); ?> />
             </div>
-            <?php echo pll__('XEM CHI TIẾT'); ?>
+            <?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'XEM CHI TIẾT' ); ?>
           </a>
         </div>
       </div>

@@ -15,7 +15,7 @@
  * @package HomeNest Theme
  */
 
-$default_label = function_exists( 'pll__' ) ? pll__( 'XEM CHI TIẾT' ) : 'XEM CHI TIẾT';
+$default_label = function_exists( 'pll__' ) ? pll__( 'general_xemChiTiet' ) : 'XEM CHI TIẾT';
 
 $args = wp_parse_args( $args, array(
 	'url'    => '#',
