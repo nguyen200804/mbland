@@ -53,7 +53,10 @@ $scale         = mbland_clean_plain_text( get_field( 'scale', $post_id ) );
 $content = wp_kses_post(get_field('content', $post_id));
 
 // Album ảnh Gallery
-$gallery = get_field('gallery', $post_id);
+$gallery = get_field( 'gallery_anh', $post_id );
+if ( empty( $gallery ) ) {
+	$gallery = get_field( 'gallery', $post_id );
+}
 
 // Album ảnh ở cột gallery = ảnh đại diện (post thumbnail) đứng đầu + các ảnh trong ACF gallery.
 // Tự loại ảnh trùng (theo attachment ID hoặc URL).
@@ -374,33 +377,6 @@ get_header();
 	</div>
 </section>
 
-<!-- Script khởi tạo Swiper Thumbs Gallery -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-	if (typeof Swiper === 'undefined') return;
-
-	// 1. Khởi tạo slider thumbnail bên dưới (chỉ khi có nhiều hơn 1 ảnh)
-	var thumbsEl = document.querySelector('.mbland_singleProject_gallery_thumbs');
-	var galleryThumbs = thumbsEl ? new Swiper(thumbsEl, {
-		spaceBetween: 12,
-		slidesPerView: 3,
-		freeMode: true,
-		watchSlidesProgress: true,
-	}) : null;
-
-	// 2. Khởi tạo slider ảnh lớn bên trên liên kết với thumbnail
-	var mainOptions = {
-		spaceBetween: 16,
-	};
-	if (galleryThumbs) {
-		mainOptions.thumbs = {
-			swiper: galleryThumbs,
-		};
-	}
-	var galleryMain = new Swiper('.mbland_singleProject_gallery_main', mainOptions);
-});
-</script>
-
 
 
 
@@ -633,19 +609,6 @@ get_template_part( 'template-parts/sections/procedure', null, array(
 	</div>
 </section>
 <!-- ===== END SECTION FEATURED PROJECT ===== -->
-
-<!-- Script khởi tạo Swiper cho Featured Projects Slider -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-	if (typeof Swiper === 'undefined') return;
-
-	new Swiper('.mbland_singleProject_featuredProject_swiper', {
-		slidesPerView: 'auto',
-		spaceBetween: 0,
-		loop: true,
-	});
-});
-</script>
 
 
 

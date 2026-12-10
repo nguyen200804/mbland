@@ -86,6 +86,10 @@ function homenest_enqueue_scripts() {
         wp_enqueue_script( 'homenest-homepage-script', get_template_directory_uri() . '/assets/js/pages/homepage.js', array( 'swiper-js' ), homenest_asset_ver( '/assets/js/pages/homepage.js' ), true );
     }
 
+    if ( 'single-project.php' === $tpl || is_singular( array( 'du-an', 'project' ) ) ) {
+        wp_enqueue_script( 'homenest-project-detail-script', get_template_directory_uri() . '/assets/js/pages/project-detail.js', array( 'swiper-js' ), homenest_asset_ver( '/assets/js/pages/project-detail.js' ), true );
+    }
+
     // JS Chung & Section dung chung
     wp_enqueue_script( 'homenest-main-script', get_template_directory_uri() . '/assets/js/main.js', array(), homenest_asset_ver( '/assets/js/main.js' ), true );
     wp_enqueue_script( 'homenest-procedure-script', get_template_directory_uri() . '/assets/js/sections/procedure.js', array(), homenest_asset_ver( '/assets/js/sections/procedure.js' ), true );
