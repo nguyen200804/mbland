@@ -145,6 +145,9 @@ add_action('init', function() {
   pll_register_string('general_quyMoBatDongSan', 'general_quyMoBatDongSan', 'General');
   pll_register_string('general_xemChiTiet', 'general_xemChiTiet', 'General');
   pll_register_string('general_project_nothing', 'general_project_nothing', 'General');
+
+  // Single Post
+  pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');
 });
 
 

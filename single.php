@@ -100,7 +100,7 @@ $categories         = get_the_category( $post_id );
 	<div class="container">
 		<div class="mbland_singlePost_activities_header">
 			<h2 class="mbland_singlePost_activities_heading">
-				<?php echo function_exists( 'pll__' ) ? pll__( 'TIN HOẠT ĐỘNG' ) : 'TIN HOẠT ĐỘNG'; ?>
+				<?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'singlePost_tinHoatDong' ) : 'TIN HOẠT ĐỘNG' ); ?>
 			</h2>
 			<div class="mbland_singlePost_activities_line"></div>
 		</div>

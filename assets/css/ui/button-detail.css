@@ -15,6 +15,7 @@
   border-radius: 100px;
   padding: 0;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .mbland-ui-btn-detail:hover {
