@@ -1898,8 +1898,23 @@ function h2_sideload_image( $image_url, $post_id = 0 ) {
     return $id;
 }
 
+/**
+ * Ảnh mặc định cho trường Gallery "Hình ảnh từng quy trình" (hinh_anh_tung_quy_trinh) khi chưa có giá trị.
+ * Tự tìm ID của ảnh /wp-content/uploads/2026/11/Bat-dong-san.jpg trong Media Library;
+ * có thể thay trực tiếp bằng mảng ID cụ thể, vd: array( 123, 456, 789 ).
+ */
+add_filter( 'acf/load_value/key=field_6aebd33789377', function ( $value, $post_id, $field ) {
+	if ( ! empty( $value ) ) {
+		return $value;
+	}
 
+	static $default_ids = null;
+	if ( null === $default_ids ) {
+		$att_id      = attachment_url_to_postid( home_url( '/wp-content/uploads/2026/11/Bat-dong-san.jpg' ) );
+		$default_ids = $att_id ? array( $att_id ) : array();
+	}
 
-
+	return ! empty( $default_ids ) ? $default_ids : $value;
+}, 10, 3 );
 
 
