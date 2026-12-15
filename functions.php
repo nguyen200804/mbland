@@ -146,6 +146,7 @@ add_action('init', function() {
   pll_register_string('general_FeaturedProjectTitle', 'general_FeaturedProjectTitle', 'General');
   pll_register_string('general_FeaturedProjectDesc', 'general_FeaturedProjectDesc', 'General', true);
   pll_register_string('general_TextTatca', 'general_TextTatca', 'General');
+  pll_register_string('general__featureProjectTitle', 'general__featureProjectTitle', 'General');
 
   // Single Post
   pll_register_string('singlePost_tinHoatDong', 'singlePost_tinHoatDong', 'Single Post');
