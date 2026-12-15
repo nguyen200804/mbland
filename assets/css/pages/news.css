@@ -67,10 +67,12 @@
 .mbland_tintucTemplate_featuredCard_metaIcon {
   width: 1.2em;
   height: 1.2em;
+  /* display: flex; */
 }
 
 .mbland_tintucTemplate_featuredCard_metaIcon img {
   width: 100%;
+  height: 100%;
 }
 
 .mbland_tintucTemplate_featuredCard_date {
