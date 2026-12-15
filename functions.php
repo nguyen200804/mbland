@@ -893,6 +893,7 @@ function homenest_category_rewrite_rules($flush = false) {
     $terms = get_terms(array(
         'taxonomy'   => 'category',
         'hide_empty' => false,
+        'lang'       => '', // Polylang: tạo rule cho category của mọi ngôn ngữ, không phụ thuộc ngôn ngữ đang xem
     ));
 
     if ($terms && !is_wp_error($terms)) {
@@ -910,6 +911,32 @@ function homenest_category_rewrite_rules($flush = false) {
     if ($flush) flush_rewrite_rules(false);
 }
 add_action('init', 'homenest_category_rewrite_rules');
+
+/**
+ * Tự flush rewrite rules khi danh sách link category thay đổi (thêm/sửa/xóa/dịch category),
+ * để link dạng /ten-category/ (đã bỏ /category/) luôn có rule; thiếu rule thì URL bị 404 và có thể bị redirect về trang chủ.
+ */
+function homenest_maybe_flush_category_rules() {
+    $terms = get_terms(array(
+        'taxonomy'   => 'category',
+        'hide_empty' => false,
+        'lang'       => '', // Polylang: lấy category của mọi ngôn ngữ
+    ));
+    if (is_wp_error($terms) || empty($terms)) return;
+
+    $links = array();
+    foreach ($terms as $term) {
+        $links[] = get_term_link($term->term_id, 'category');
+    }
+    sort($links);
+    $hash = md5(wp_json_encode($links));
+
+    if (get_option('homenest_cat_rules_hash') !== $hash) {
+        flush_rewrite_rules(false);
+        update_option('homenest_cat_rules_hash', $hash, false);
+    }
+}
+add_action('init', 'homenest_maybe_flush_category_rules', 99);
 
 /* ✅ Tự động cập nhật rewrite khi tạo category mới */
 add_action('create_term', 'homenest_new_category_flush_rules', 10, 2);
