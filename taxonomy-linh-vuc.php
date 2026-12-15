@@ -524,7 +524,7 @@ get_template_part( 'template-parts/sections/procedure', null, array(
 	<div class="container">
 		<div class="mbland_linhvuc_featuredProject_wrapper">
 			<header class="mbland_linhvuc_featuredProject_header">
-				<h2 class="mbland_linhvuc_featuredProject_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'Các dự án nổi bật' ) : 'Các dự án nổi bật' ); ?></h2>
+				<h2 class="mbland_linhvuc_featuredProject_title"><?php echo esc_html( function_exists( 'pll__' ) ? pll__( 'general__featureProjectTitle' ) : 'Các dự án nổi bật' ); ?></h2>
 			</header>
 			<div class="mbland_linhvuc_featuredProject_list">
 				<?php
