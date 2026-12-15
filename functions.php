@@ -304,7 +304,15 @@ if (!class_exists('Popup_Walker_Nav_Menu')) {
             } else {
                 // Top-level: Gộp a parent và span SVG vào 1 div (KHÔNG chứa ul)
                 $item_output .= '<div class="menu-item-block">';
-                $item_output .= '<a' . $attributes . '>';
+                // Mục cha có menu con: chỉ dùng để mở/đóng menu con (JS đã chặn điều hướng),
+                // đặt href="#" để lỡ JS chưa kịp nạp thì chạm vào cũng KHÔNG nhảy sang trang khác (vd: trang chủ).
+                $parent_attributes = $this->has_children
+                    ? preg_replace('/ href="[^"]*"/', ' href="#" role="button" aria-expanded="false"', $attributes)
+                    : $attributes;
+                if ($this->has_children && false === strpos($parent_attributes, ' href="#"')) {
+                    $parent_attributes .= ' href="#" role="button" aria-expanded="false"';
+                }
+                $item_output .= '<a' . $parent_attributes . '>';
                 $item_output .= $args->link_before . apply_filters('the_title', $item->title, $item->ID) . $args->link_after;
                 $item_output .= '</a>';
                 $item_output .= $args->after;

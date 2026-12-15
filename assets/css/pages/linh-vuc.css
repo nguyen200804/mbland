@@ -438,6 +438,7 @@
     overflow-x: auto;
     scrollbar-width: none;
     /* flex-wrap: wrap; */
+    padding-bottom: 2px;
 }
 
 .mbland_linhvuc_listProject_filterItem {

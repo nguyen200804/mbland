@@ -26,17 +26,18 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Toggle sub-menu trên mobile
+  // Toggle sub-menu trên mobile (event delegation: không phụ thuộc thời điểm menu được render)
   if (popup) {
-    var subToggles = popup.querySelectorAll('.mbland-header__nav-item-has-children .menu-item-block');
-    subToggles.forEach(function(toggle) {
-      toggle.addEventListener('click', function(e) {
-        e.preventDefault();
-        var parentLi = toggle.closest('.mbland-header__nav-item-has-children');
-        if (parentLi) {
-          parentLi.classList.toggle('active');
-        }
-      });
+    popup.addEventListener('click', function(e) {
+      var block = e.target.closest('.mbland-header__nav-item-has-children > .menu-item-block');
+      if (!block || !popup.contains(block)) return;
+      e.preventDefault();
+      var parentLi = block.closest('.mbland-header__nav-item-has-children');
+      if (parentLi) {
+        var isOpen = parentLi.classList.toggle('active');
+        var link = block.querySelector('a');
+        if (link) link.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
     });
   }
 
