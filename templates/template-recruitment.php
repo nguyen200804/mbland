@@ -296,7 +296,11 @@ $news_per_page = ! empty( $recruitment_news['posts_per_page'] ) ? max( 1, intval
 	</div>
 </section>
 
-<?php add_action( 'wp_footer', function () { ?>
+<?php
+$mbland_js_filter_title = $jobs_filter_title;
+$mbland_js_filter_reset = $jobs_filter_reset;
+$mbland_js_filter_all   = function_exists( 'pll__' ) ? pll__( 'general_TextTatca' ) : 'Tất cả';
+add_action( 'wp_footer', function () use ( $mbland_js_filter_title, $mbland_js_filter_reset, $mbland_js_filter_all ) { ?>
 <script>
 /* Bộ lọc tuyển dụng: dùng form GET + tải lại trang (page reload), không dùng AJAX */
 document.addEventListener('DOMContentLoaded', function () {
@@ -356,6 +360,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Dropdown bộ lọc cho mobile (đồng bộ với radio rồi reload trang)
+  const I18N = {
+    filterTitle: <?php echo wp_json_encode( $mbland_js_filter_title ); ?>,
+    filterReset: <?php echo wp_json_encode( $mbland_js_filter_reset ); ?>,
+    all: <?php echo wp_json_encode( $mbland_js_filter_all ); ?>
+  };
   (function buildFilterDropdowns() {
     const bar = document.getElementById('filterDropdownBar');
     if (!filterWrap || !bar) return;
@@ -364,10 +373,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const headerMobile = document.createElement('div');
     headerMobile.className = 'filter-header';
-    headerMobile.innerHTML = `
-      <h3 class="title">Bộ lọc</h3>
-      <button type="button" class="reset-filter" id="resetFilterMobile">Xóa bộ lọc</button>
-    `;
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'title';
+    titleEl.textContent = I18N.filterTitle;
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'reset-filter';
+    resetBtn.id = 'resetFilterMobile';
+    resetBtn.textContent = I18N.filterReset;
+    headerMobile.appendChild(titleEl);
+    headerMobile.appendChild(resetBtn);
     bar.appendChild(headerMobile);
 
     const createSelectFromGroup = function (groupEl, titleText) {
@@ -382,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function () {
       select.name = name + '_mobile'; // tránh trùng tên với radio khi submit
       const optAll = document.createElement('option');
       optAll.value = 'all';
-      optAll.textContent = 'Tất cả';
+      optAll.textContent = I18N.all;
       select.appendChild(optAll);
 
       const seen = new Set();
