@@ -151,6 +151,53 @@ function mbland_register_shared_sections_acf_fields() {
 				'placeholder'  => '#',
 				'instructions' => 'Đường dẫn nhận dữ liệu form (hoặc để # nếu xử lý bằng AJAX/Plugin khác).',
 			),
+
+			// ==========================================
+			// TAB 3: QUY TRÌNH TRIỂN KHAI DỰ ÁN (MẶC ĐỊNH)
+			// ==========================================
+			array(
+				'key'   => 'field_tab_options_procedure',
+				'label' => 'Quy trình triển khai dự án',
+				'type'  => 'tab',
+			),
+			array(
+				'key'          => 'field_options_procedure_default',
+				'label'        => 'Quy trình triển khai dự án (mặc định)',
+				'name'         => 'quy_trinh_trien_khai_du_an_mac_dinh',
+				'type'         => 'repeater',
+				'instructions' => 'Các bước hiển thị mặc định ở section Quy trình khi dự án / lĩnh vực chưa nhập quy trình riêng. Nếu để trống sẽ dùng 4 bước có sẵn trong code.',
+				'layout'       => 'table',
+				'button_label' => 'Thêm bước',
+				'sub_fields'   => array(
+					array(
+						'key'   => 'field_options_procedure_default_the',
+						'label' => 'Thẻ',
+						'name'  => 'the',
+						'type'  => 'text',
+					),
+					array(
+						'key'   => 'field_options_procedure_default_tieude',
+						'label' => 'Tiêu đề',
+						'name'  => 'tieu_de',
+						'type'  => 'text',
+					),
+					array(
+						'key'   => 'field_options_procedure_default_mota',
+						'label' => 'Mô tả',
+						'name'  => 'mo_ta',
+						'type'  => 'textarea',
+						'rows'  => 3,
+					),
+					array(
+						'key'           => 'field_options_procedure_default_hinhanh',
+						'label'         => 'Hình ảnh từng quy trình',
+						'name'          => 'hinh_anh_tung_quy_trinh',
+						'type'          => 'gallery',
+						'return_format' => 'array',
+						'preview_size'  => 'medium',
+					),
+				),
+			),
 		),
 	) );
 }

@@ -12,6 +12,53 @@
  */
 $proc_args  = isset( $args ) && is_array( $args ) ? $args : array();
 $proc_items = ( ! empty( $proc_args['items'] ) && is_array( $proc_args['items'] ) ) ? $proc_args['items'] : array();
+
+// Quy trình mặc định: lấy từ Cài đặt Theme (theme-general-settings) khi chưa có bước nào được nhập
+if ( empty( $proc_items ) && function_exists( 'get_field' ) ) {
+	$proc_opt_rows = get_field( 'quy_trinh_trien_khai_du_an_mac_dinh', 'option' );
+	if ( ! empty( $proc_opt_rows ) && is_array( $proc_opt_rows ) ) {
+		foreach ( $proc_opt_rows as $proc_opt_row ) {
+			$proc_items[] = array(
+				'tag'    => isset( $proc_opt_row['the'] ) ? $proc_opt_row['the'] : '',
+				'title'  => isset( $proc_opt_row['tieu_de'] ) ? $proc_opt_row['tieu_de'] : '',
+				'desc'   => isset( $proc_opt_row['mo_ta'] ) ? $proc_opt_row['mo_ta'] : '',
+				'images' => ( ! empty( $proc_opt_row['hinh_anh_tung_quy_trinh'] ) && is_array( $proc_opt_row['hinh_anh_tung_quy_trinh'] ) ) ? $proc_opt_row['hinh_anh_tung_quy_trinh'] : array( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', '/wp-content/uploads/2026/11/Bat-dong-san.jpg', '/wp-content/uploads/2026/11/Bat-dong-san.jpg' ),
+			);
+		}
+	}
+}
+
+// Nếu Cài đặt Theme cũng trống: dùng quy trình có sẵn trong code
+if ( empty( $proc_items ) ) {
+	$proc_default_img = '/wp-content/uploads/2026/11/Bat-dong-san.jpg';
+	$proc_default_imgs = array( $proc_default_img, $proc_default_img, $proc_default_img );
+	$proc_items = array(
+		array(
+			'tag'    => 'Research & Assessment',
+			'title'  => 'Nghiên cứu & Đánh giá',
+			'desc'   => 'Phân tích thị trường, khảo sát vị trí, đánh giá tiềm năng phát triển và xác định cơ hội đầu tư phù hợp.',
+			'images' => $proc_default_imgs,
+		),
+		array(
+			'tag'    => 'Investment Strategy',
+			'title'  => 'Hoạch định chiến lược',
+			'desc'   => 'Xây dựng phương án đầu tư, đánh giá tính khả thi, xác định nguồn lực và định hướng phát triển dự án.',
+			'images' => $proc_default_imgs,
+		),
+		array(
+			'tag'    => 'Legal & Master Planning',
+			'title'  => 'Pháp lý & Quy hoạch',
+			'desc'   => 'Rà soát hồ sơ pháp lý, hoàn thiện các thủ tục cần thiết và xây dựng phương án quy hoạch phù hợp.',
+			'images' => $proc_default_imgs,
+		),
+		array(
+			'tag'    => 'Design & Development',
+			'title'  => 'Thiết kế & Phát triển',
+			'desc'   => 'Định hình concept kiến trúc, tổ chức không gian, hệ thống tiện ích và giải pháp thiết kế tối ưu.',
+			'images' => $proc_default_imgs,
+		),
+	);
+}
 $proc_title = ! empty( $proc_args['title'] ) ? $proc_args['title'] : ( function_exists( 'get_field' ) ? get_field( 'tieu_de_quy_trinh_trien_khai_du_an' ) : '' );
 $proc_desc  = ! empty( $proc_args['desc'] ) ? $proc_args['desc'] : ( function_exists( 'get_field' ) ? get_field( 'mo_ta_quy_trinh_trien_khai_du_an' ) : '' );
 $proc_title = ! empty( $proc_title ) ? $proc_title : ( function_exists( 'pll__' ) ? pll__( 'sectionProcedure_tieudequytrinh' ) : 'Quy trình phát triển khai dự án' );
@@ -57,78 +104,6 @@ $proc_desc  = ! empty( $proc_desc ) ? $proc_desc : ( function_exists( 'pll__' ) 
 					<?php endif; ?>
 				</article>
 					<?php endforeach; ?>
-				<?php else : ?>
-				<article class="mbland_linhvuc_procedure_item">
-					<div class="mbland_linhvuc_procedure_itemContent">
-						<span class="mbland_linhvuc_procedure_itemNumber">01</span>
-						<div class="mbland_linhvuc_procedure_itemTexts">
-							<p class="mbland_linhvuc_procedure_itemTag">Research & Assessment</p>
-							<h3 class="mbland_linhvuc_procedure_itemTitle">Nghiên cứu & Đánh giá</h3>
-							<p class="mbland_linhvuc_procedure_itemDesc">Phân tích thị trường, khảo sát vị trí, đánh giá tiềm năng phát triểnvà xác định cơ hội đầu tư phù hợp.</p>
-						</div>
-					</div>
-					<div class="mbland_linhvuc_procedure_itemImage">
-						<ul class="mbland_linhvuc_procedure_itemImageList">
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-						</ul>
-					</div>
-				</article>
-
-				<article class="mbland_linhvuc_procedure_item">
-					<div class="mbland_linhvuc_procedure_itemContent">
-						<span class="mbland_linhvuc_procedure_itemNumber">02</span>
-						<div class="mbland_linhvuc_procedure_itemTexts">
-							<p class="mbland_linhvuc_procedure_itemTag">Investment Strategy</p>
-							<h3 class="mbland_linhvuc_procedure_itemTitle">Hoạch định chiến lược</h3>
-							<p class="mbland_linhvuc_procedure_itemDesc">Xây dựng phương án đầu tư, đánh giá tính khả thi, xác định nguồn lực và định hướng phát triển dự án.</p>
-						</div>
-					</div>
-					<div class="mbland_linhvuc_procedure_itemImage">
-						<ul class="mbland_linhvuc_procedure_itemImageList">
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-						</ul>
-					</div>
-				</article>
-
-				<article class="mbland_linhvuc_procedure_item">
-					<div class="mbland_linhvuc_procedure_itemContent">
-						<span class="mbland_linhvuc_procedure_itemNumber">03</span>
-						<div class="mbland_linhvuc_procedure_itemTexts">
-							<p class="mbland_linhvuc_procedure_itemTag">Legal & Master Planning</p>
-							<h3 class="mbland_linhvuc_procedure_itemTitle">Pháp lý & Quy hoạch</h3>
-							<p class="mbland_linhvuc_procedure_itemDesc">Rà soát hồ sơ pháp lý, hoàn thiện các thủ tục cần thiết và xây dựng phương án quy hoạch phù hợp.</p>
-						</div>
-					</div>
-					<div class="mbland_linhvuc_procedure_itemImage">
-						<ul class="mbland_linhvuc_procedure_itemImageList">
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-						</ul>
-					</div>
-				</article>
-
-				<article class="mbland_linhvuc_procedure_item">
-					<div class="mbland_linhvuc_procedure_itemContent">
-						<span class="mbland_linhvuc_procedure_itemNumber">04</span>
-						<div class="mbland_linhvuc_procedure_itemTexts">
-							<p class="mbland_linhvuc_procedure_itemTag">Design & Development</p>
-							<h3 class="mbland_linhvuc_procedure_itemTitle">Thiết kế & Phát triển</h3>
-							<p class="mbland_linhvuc_procedure_itemDesc">Định hình concept kiến trúc, tổ chức không gian, hệ thống tiện ích và giải pháp thiết kế tối ưu.</p>
-						</div>
-					</div>
-					<div class="mbland_linhvuc_procedure_itemImage">
-						<ul class="mbland_linhvuc_procedure_itemImageList">
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-							<li class="mbland_linhvuc_procedure_itemImageItem"><img class="mbland_linhvuc_procedure_itemImagePhoto" src="/wp-content/uploads/2026/11/Bat-dong-san.jpg" alt="Quy trình thực hiện dự án" title="Quy trình thực hiện dự án" loading="lazy" decoding="async" fetchpriority="low" <?php echo trim( mbland_img_size_attr( '/wp-content/uploads/2026/11/Bat-dong-san.jpg', 800, 600 ) ); ?> /></li>
-						</ul>
-					</div>
-				</article>
 				<?php endif; ?>
 			</div>
 		</div>
