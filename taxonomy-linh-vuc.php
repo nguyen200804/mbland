@@ -38,6 +38,9 @@ $lv_list_desc  = $lv_get( 'lv_list_desc' ) ?: ( function_exists( 'pll__' ) ? pll
 $lv_strengths_title = $lv_get( 'lv_strengths_title' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_coreStrengthTitle' ) : 'Khẳng định năng lực, kiến tạo dấu ấn' );
 $lv_strengths_desc  = $lv_get( 'lv_strengths_desc' ) ?: ( function_exists( 'pll__' ) ? pll__( 'linhvuc_coreStrengthDesc' ) : 'Tầm nhìn chiến lược và định hướng đầu tư dài hạn, MBLand Asset Management không ngừng mở rộng danh mục dự án, phát huy thế mạnh trong phát triển bất động sản, hướng đến kiến tạo những công trình chất lượng và giá trị bền vững cho thị trường.' );
 $lv_strengths_raw   = $lv_get( 'lv_strengths_items' );
+if ( empty( $lv_strengths_raw ) && function_exists( 'get_field' ) ) {
+	$lv_strengths_raw = get_field( 'lv_strengths_items_mac_dinh', 'option' );
+}
 $lv_strengths_items = array();
 if ( ! empty( $lv_strengths_raw ) && is_array( $lv_strengths_raw ) ) {
 	foreach ( $lv_strengths_raw as $row ) {

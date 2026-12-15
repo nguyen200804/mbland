@@ -198,6 +198,54 @@ function mbland_register_shared_sections_acf_fields() {
 					),
 				),
 			),
+
+			// ==========================================
+			// TAB 4: NĂNG LỰC CỐT LÕI (MẶC ĐỊNH)
+			// ==========================================
+			array(
+				'key'   => 'field_tab_options_strengths',
+				'label' => 'Năng lực cốt lõi',
+				'type'  => 'tab',
+			),
+			array(
+				'key'          => 'field_options_strengths_default',
+				'label'        => 'Danh sách năng lực cốt lõi (mặc định)',
+				'name'         => 'lv_strengths_items_mac_dinh',
+				'type'         => 'repeater',
+				'instructions' => 'Các thẻ năng lực hiển thị mặc định ở trang Lĩnh vực khi term chưa nhập danh sách riêng. Nếu để trống sẽ dùng danh sách có sẵn trong code.',
+				'layout'       => 'block',
+				'button_label' => 'Thêm năng lực',
+				'sub_fields'   => array(
+					array(
+						'key'     => 'field_options_strength_default_title',
+						'label'   => 'Tiêu đề (VD: Đa dạng phân khúc)',
+						'name'    => 'title',
+						'type'    => 'text',
+						'wrapper' => array( 'width' => '50' ),
+					),
+					array(
+						'key'     => 'field_options_strength_default_label',
+						'label'   => 'Nhãn nhỏ (VD: Mở rộng đầu tư)',
+						'name'    => 'label',
+						'type'    => 'text',
+						'wrapper' => array( 'width' => '50' ),
+					),
+					array(
+						'key'     => 'field_options_strength_default_tag',
+						'label'   => 'Tag khi hover (VD: Đô thị · Thương mại · Bất động sản)',
+						'name'    => 'tag',
+						'type'    => 'text',
+						'wrapper' => array( 'width' => '50' ),
+					),
+					array(
+						'key'     => 'field_options_strength_default_desc',
+						'label'   => 'Mô tả khi hover',
+						'name'    => 'desc',
+						'type'    => 'text',
+						'wrapper' => array( 'width' => '50' ),
+					),
+				),
+			),
 		),
 	) );
 }
